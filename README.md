@@ -109,6 +109,8 @@ The full flow has been run on Sepolia with test tokens: two commitments, one 20%
 | Investor 1 | [`0x85C17B4d33CC3996D7Fe0896B545c67D3ee75722`](https://sepolia.etherscan.io/address/0x85C17B4d33CC3996D7Fe0896B545c67D3ee75722) |
 | Investor 2 | [`0xE0e4602176fABB281Ab2b91CC20afAdF6D3A9D0d`](https://sepolia.etherscan.io/address/0xE0e4602176fABB281Ab2b91CC20afAdF6D3A9D0d) |
 
+The source code of both contracts is verified on Etherscan: [`CapitalCalls`](https://sepolia.etherscan.io/address/0xcBC053C6Dc216ED859de961A0cB1f4319Ddf7bC5#code) and [`MockUSD`](https://sepolia.etherscan.io/address/0x26ef96FDF011a2DBb4110a91606D01B00642a860#code).
+
 | Step | Transaction |
 | --- | --- |
 | Deploy `CapitalCalls` | [`0x10875cba…8d46aa`](https://sepolia.etherscan.io/tx/0x10875cbaac79c07a07ed649285b99bea8a2922e150063932d39289259d8d46aa) |
@@ -123,7 +125,7 @@ The full flow has been run on Sepolia with test tokens: two commitments, one 20%
 | Investor 2 pays 10,000 | [`0x9669510a…3912b1`](https://sepolia.etherscan.io/tx/0x9669510af7f79e2d7161ae71cc9b2f03a13a0d5046898141c3265b92453912b1) |
 | Withdraw 30,000 to the treasury | [`0x8d3d63c7…c3fc64`](https://sepolia.etherscan.io/tx/0x8d3d63c763619b57e0b5829375082667fa76ec73f22f373bb91058e28cc3fc64) |
 
-After the withdrawal, the treasury held 30,000 MockUSD, `CapitalCalls` held 0 and neither investor owed anything. To check the current state (amounts are in base units, so 30,000 MockUSD is `30000000000`):
+After the withdrawal, the treasury held 30,000 MockUSD, `CapitalCalls` held 0 and neither investor owed anything. A second call, for 10%, was later paid and withdrawn too, which brought the total to 45,000. To check the current state (amounts are in base units, so 45,000 MockUSD is `45000000000`):
 
 ```sh
 export ETH_RPC_URL='https://ethereum-sepolia-rpc.publicnode.com'
