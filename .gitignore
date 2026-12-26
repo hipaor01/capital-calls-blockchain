@@ -6,3 +6,5 @@ broadcast/
 .env.*
 __pycache__/
 .DS_Store
+docs/
+contexto_mvp_capital_calls_codex.md
