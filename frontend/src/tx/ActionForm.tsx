@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { chain } from '../config'
+import { TransactionLink } from '../components/TransactionLink'
 import { describeError } from './describeError'
 import type { ContractAction, Phase } from './useContractAction'
 
@@ -45,16 +45,11 @@ interface ActionStatusProps {
 }
 
 export function ActionStatus({ action, successMessage = 'Confirmed.' }: ActionStatusProps) {
-  const link = action.hash && (
-    <a href={`${chain.blockExplorers.default.url}/tx/${action.hash}`} target="_blank" rel="noreferrer">
-      View transaction
-    </a>
-  )
   return (
     <p className="status" role="status">
       {action.isSuccess && <span className="success">{successMessage} </span>}
       {action.error && <span className="error">{describeError(action.error)} </span>}
-      {link}
+      {action.hash && <TransactionLink hash={action.hash}>View transaction</TransactionLink>}
     </p>
   )
 }

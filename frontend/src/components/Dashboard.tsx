@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { type Address, isAddressEqual } from 'viem'
 import { isExpired } from '../fund/payment'
 import type { FundCall, FundSnapshot } from '../fund/snapshot'
-import { formatAmount, formatBps, formatDeadline } from '../lib/format'
+import { formatAmount, formatBps, formatDateTime } from '../lib/format'
 import { AddressLink } from './AddressLink'
 
 interface DashboardProps {
@@ -80,7 +80,7 @@ export function Dashboard({ fund, account, children }: DashboardProps) {
                 Call {call.id.toString()}: {formatBps(call.bps)}
               </h3>
               <CallStatus call={call} />
-              <span className="muted">Deadline {formatDeadline(call.deadline)}</span>
+              <span className="muted">Deadline {formatDateTime(call.deadline)}</span>
             </header>
             <div className="table-scroll">
               <table>

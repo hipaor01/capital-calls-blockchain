@@ -5,6 +5,7 @@ import { useConfig, useConnection } from 'wagmi'
 import { simulateContract, waitForTransactionReceipt, writeContract } from 'wagmi/actions'
 import { chain } from '../config'
 import type { ContractCall } from '../contracts/calls'
+import { HISTORY_QUERY_KEY } from '../fund/useFundHistory'
 import { FUND_QUERY_KEY } from '../fund/useFundSnapshot'
 
 export type Phase = 'checking' | 'signing' | 'confirming'
@@ -43,7 +44,11 @@ export function useContractAction() {
       setHash(receipt.transactionHash)
       if (cancelled) throw new Error('The transaction was cancelled or replaced from the wallet.')
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: FUND_QUERY_KEY }),
+    onSettled: () => {
+      // Not awaited: a slow history must not delay the result of the action.
+      void queryClient.invalidateQueries({ queryKey: HISTORY_QUERY_KEY })
+      return queryClient.invalidateQueries({ queryKey: FUND_QUERY_KEY })
+    },
   })
 
   return { ...mutation, phase, hash }

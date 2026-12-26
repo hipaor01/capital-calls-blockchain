@@ -13,7 +13,7 @@ export function formatBps(bps: bigint): string {
 }
 
 /** Unix seconds to the user's local date and time. */
-export function formatDeadline(seconds: bigint): string {
+export function formatDateTime(seconds: bigint): string {
   return new Date(Number(seconds) * 1000).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
 }
 

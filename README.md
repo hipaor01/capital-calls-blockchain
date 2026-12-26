@@ -147,7 +147,9 @@ npm install
 npm run dev
 ```
 
-Open the URL it prints in the browser that has MetaMask. There is no backend: everything is read from the contract. To use another `CapitalCalls` deployment on Sepolia or your own RPC, copy `.env.example` to `.env.local` and edit it. The token, the treasury and the manager are read from the contract.
+Open the URL it prints in the browser that has MetaMask. There is no backend: everything is read from the contract. To use another `CapitalCalls` deployment on Sepolia or your own RPC, copy `.env.example` to `.env.local` and edit it; when you change the contract address, change its deployment block too. The token, the treasury and the manager are read from the contract.
+
+The history lists commitments, calls, payments and withdrawals, but not mints or approvals, which are events of the token. It uses a separate public RPC (Tenderly) because the default one deletes events after a day or two. What has been read is saved in the browser, so only the first visit reads everything.
 
 `npm test` runs the frontend tests and `npm run build` checks the types and builds the page. If the contracts change, run `forge build` in the project root and then `npm run sync-abi` in `frontend/`.
 

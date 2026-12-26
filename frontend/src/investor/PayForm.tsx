@@ -5,7 +5,7 @@ import { FUND_ADDRESS } from '../config'
 import { approve, pay } from '../contracts/calls'
 import { checkPayment, isExpired } from '../fund/payment'
 import type { FundCall, FundSnapshot, Investor } from '../fund/snapshot'
-import { formatAmount, formatBps, formatDeadline } from '../lib/format'
+import { formatAmount, formatBps, formatDateTime } from '../lib/format'
 import { parseDecimal } from '../lib/parse'
 import { ActionForm, ActionStatus } from '../tx/ActionForm'
 import { useContractAction } from '../tx/useContractAction'
@@ -38,7 +38,7 @@ export function PayForm({ call, token, investor }: PayFormProps) {
             ? 'You owe nothing in this call.'
             : outstanding === 0n
               ? `Paid in full: ${format(paid)}.`
-              : `The deadline passed on ${formatDeadline(call.deadline)} with ${format(outstanding)} unpaid. The contract no longer accepts payments for this call.`}
+              : `The deadline passed on ${formatDateTime(call.deadline)} with ${format(outstanding)} unpaid. The contract no longer accepts payments for this call.`}
         </p>
         <ActionStatus action={action} successMessage="Payment confirmed." />
       </div>
@@ -72,7 +72,7 @@ export function PayForm({ call, token, investor }: PayFormProps) {
     >
       <p className="muted">
         You owe {format(outstanding)}
-        {paid > 0n && `, after paying ${format(paid)}`}. Pay by {formatDeadline(call.deadline)}, in one or several
+        {paid > 0n && `, after paying ${format(paid)}`}. Pay by {formatDateTime(call.deadline)}, in one or several
         payments.
       </p>
       <AmountField

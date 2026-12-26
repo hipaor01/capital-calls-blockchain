@@ -5,7 +5,7 @@ import { FUND_ADDRESS } from '../config'
 import { openCall } from '../contracts/calls'
 import { BPS_DENOMINATOR, amountDueInNewCall } from '../fund/obligation'
 import type { FundSnapshot } from '../fund/snapshot'
-import { formatAmount, formatBps, formatDeadline } from '../lib/format'
+import { formatAmount, formatBps, formatDateTime } from '../lib/format'
 import { parseDeadline, parseDecimal, toDateTimeLocal } from '../lib/parse'
 import { ActionForm } from '../tx/ActionForm'
 import { useContractAction } from '../tx/useContractAction'
@@ -77,7 +77,7 @@ export function OpenCallForm({ fund }: { fund: FundSnapshot }) {
       {bps?.value && deadline?.value && (
         <div className="review">
           <p>
-            Each investor will owe, by {formatDeadline(deadline.value)}:
+            Each investor will owe, by {formatDateTime(deadline.value)}:
           </p>
           <ul>
             {fund.investors.map(({ address, commitment }) => (

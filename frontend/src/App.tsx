@@ -3,6 +3,7 @@ import { isAddressEqual } from 'viem'
 import { useConnection } from 'wagmi'
 import { AddressLink } from './components/AddressLink'
 import { Dashboard } from './components/Dashboard'
+import { History } from './components/History'
 import { FUND_ADDRESS, chain } from './config'
 import { rolesOf } from './fund/role'
 import { useFundSnapshot } from './fund/useFundSnapshot'
@@ -51,6 +52,7 @@ export function App() {
               ))}
           </Dashboard>
         )}
+        {fund && <History token={fund.token} />}
       </main>
     </>
   )
