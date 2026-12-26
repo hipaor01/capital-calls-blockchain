@@ -143,6 +143,10 @@ The manager's account uses MetaMask's smart account feature, so on the block exp
 
 `frontend/` contains a web page that shows the fund's state on Sepolia and connects to MetaMask. It detects whether the connected account is the manager, an investor or the treasury. The manager can register commitments, mint test tokens, open calls and withdraw to the treasury. Investors can approve and pay what they owe in each call, in one or several payments.
 
+It is published at **https://hipaor01.github.io/capital-calls-blockchain/**. Every push to `main` that changes `frontend/` tests, builds and publishes it again.
+
+To run it locally:
+
 ```sh
 cd frontend
 npm install
