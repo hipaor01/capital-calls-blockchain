@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f8f6, #131715);
+  --surface: light-dark(#ffffff, #1b211e);
+  --text: light-dark(#18211d, #e6ebe8);
+  --muted: light-dark(#5a6761, #9aa8a1);
+  --line: light-dark(#dbe1dd, #303934);
+  --accent: light-dark(#0b6247, #6fcfa8);
+  --on-accent: light-dark(#ffffff, #0d1f18);
+  --own: light-dark(#e8f3ee, #20322a);
+  --warn: light-dark(#8a4b00, #f0b25f);
+  --bad: light-dark(#a92b20, #ff9a8d);
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1040px; padding: 24px 20px 64px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font-size: 1.5rem; line-height: 1.2; }
+h2 { font-size: 1.125rem; margin-bottom: 12px; }
+h3 { font-size: 1rem; }
+section { margin-top: 40px; }
+a { color: var(--accent); }
+
+.top { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+.wallet { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.address { font-family: ui-monospace, monospace; font-size: 0.9em; white-space: nowrap; }
+.muted { color: var(--muted); font-size: 0.875rem; }
+.warning { color: var(--warn); font-size: 0.875rem; }
+.error { color: var(--bad); font-size: 0.875rem; }
+
+button {
+  font: inherit; font-size: 0.875rem; font-weight: 600; padding: 8px 14px; border-radius: 6px;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--text); border-color: var(--line); }
+button:disabled { opacity: 0.55; cursor: default; }
+:is(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tag {
+  font-size: 0.8125rem; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+  border: 1px solid currentColor; white-space: nowrap;
+}
+.tag.done { color: var(--accent); }
+.tag.late { color: var(--bad); }
+
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px; margin-bottom: 16px; }
+.totals dt { font-size: 0.875rem; font-weight: 600; }
+.totals dd:not(.muted) { font-size: 1.75rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; white-space: nowrap; }
+th { font-size: 0.8125rem; color: var(--muted); }
+tbody tr { border-top: 1px solid var(--line); }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+.own { background: var(--own); }
+
+.call + .call { margin-top: 24px; }
+.call header { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 10px; }
+
+.actions { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.action {
+  display: flex; flex-direction: column; gap: 14px; align-items: stretch; padding: 18px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.action > button { align-self: flex-start; }
+.action fieldset { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.action fieldset > button { align-self: flex-start; }
+.status { font-size: 0.875rem; overflow-wrap: anywhere; }
+.status:empty { display: none; }
+.success { color: var(--accent); font-weight: 600; }
+
+.field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; }
+.field input {
+  width: 100%; font: inherit; color: inherit; padding: 8px 10px; background: var(--bg);
+  border: 1px solid var(--muted); border-radius: 6px;
+}
+.field input[aria-invalid='true'] { border-color: var(--bad); }
+input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.field p { min-height: 1.5em; margin-top: 2px; }
+
+.review { font-size: 0.875rem; }
+.review ul { margin: 6px 0 10px; padding-left: 18px; }
+.check { display: flex; gap: 8px; align-items: flex-start; }
+.check input { margin: 3px 0 0; accent-color: var(--accent); }
