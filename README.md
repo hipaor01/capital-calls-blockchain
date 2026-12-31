@@ -153,11 +153,34 @@ npm install
 npm run dev
 ```
 
-Open the URL it prints in the browser that has MetaMask. There is no backend: everything is read from the contract. To use another `CapitalCalls` deployment on Sepolia or your own RPC, copy `.env.example` to `.env.local` and edit it; when you change the contract address, change its deployment block too. The token, the treasury and the manager are read from the contract.
+Open the URL it prints in the browser that has MetaMask. The page does not use a backend: everything is read from the contract. To use another `CapitalCalls` deployment on Sepolia or your own RPC, copy `.env.example` to `.env.local` and edit it; when you change the contract address, change its deployment block too. The token, the treasury and the manager are read from the contract.
 
 The history lists commitments, calls, payments and withdrawals, but not mints or approvals, which are events of the token. It uses a separate public RPC (Tenderly) because the default one deletes events after a day or two. What has been read is saved in the browser, so only the first visit reads everything.
 
 `npm test` runs the frontend tests and `npm run build` checks the types and builds the page. If the contracts change, run `forge build` in the project root and then `npm run sync-abi` in `frontend/`.
+
+## Backend
+
+`backend/` is a Go service, in progress, that will index the fund's events into PostgreSQL and reconcile them against the contract. It only reads from the chain: it never signs transactions or holds keys. For now it creates the database tables, checks the configured fund on-chain and registers it; it does not read events yet, and the frontend does not use it.
+
+With Docker running, from the project root:
+
+```sh
+docker compose up --build
+```
+
+By default it uses the Sepolia demo. To use another deployment, set `RPC_URL`, `CHAIN_ID`, `FUND_ADDRESS` and `FUND_DEPLOY_BLOCK`. The RPC must keep old events and historical state.
+
+To run the tests (without `TEST_DATABASE_URL`, the database tests are skipped):
+
+```sh
+docker compose up -d --wait postgres
+cd backend
+export TEST_DATABASE_URL='postgres://capital_calls:capital_calls@127.0.0.1:5432/capital_calls?sslmode=disable'
+go test ./...
+```
+
+If the contracts change, run `go generate ./...` in `backend/` to update the bindings; it needs `forge`.
 
 ## Limits
 
