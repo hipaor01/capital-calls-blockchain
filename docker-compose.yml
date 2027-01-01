@@ -20,6 +20,7 @@ services:
   indexer:
     build: backend
     command: ["indexer"]
+    restart: on-failure:5
     depends_on:
       postgres:
         condition: service_healthy
@@ -29,6 +30,7 @@ services:
       CHAIN_ID: ${CHAIN_ID:-11155111}
       FUND_ADDRESS: ${FUND_ADDRESS:-0xcBC053C6Dc216ED859de961A0cB1f4319Ddf7bC5}
       FUND_DEPLOY_BLOCK: ${FUND_DEPLOY_BLOCK:-12415176}
+      LOG_BLOCK_RANGE: ${LOG_BLOCK_RANGE:-1400}
 
 volumes:
   postgres-data:

@@ -10,6 +10,9 @@ import (
 	"github.com/ethereum/go-ethereum/common"
 )
 
+// The most that the default RPC of the project accepts.
+const defaultLogBlockRange = 1400
+
 type Config struct {
 	DatabaseURL string
 	RPCURL      string
@@ -17,6 +20,8 @@ type Config struct {
 	FundAddress common.Address
 	// FundDeployBlock is the block that contains the deployment of FundAddress.
 	FundDeployBlock uint64
+	// LogBlockRange is how many blocks to read at a time. RPCs limit it.
+	LogBlockRange uint64
 }
 
 // Load reads every variable and reports all the invalid ones at once.
@@ -28,6 +33,10 @@ func Load() (Config, error) {
 		ChainID:         r.positive("CHAIN_ID"),
 		FundAddress:     r.address("FUND_ADDRESS"),
 		FundDeployBlock: r.positive("FUND_DEPLOY_BLOCK"),
+		LogBlockRange:   defaultLogBlockRange,
+	}
+	if os.Getenv("LOG_BLOCK_RANGE") != "" {
+		cfg.LogBlockRange = r.positive("LOG_BLOCK_RANGE")
 	}
 	return cfg, errors.Join(r.errs...)
 }
