@@ -1,4 +1,4 @@
-// Command indexer registers the configured fund. Reading its events comes next.
+// Command indexer copies the events of the configured fund to the database and keeps it up to date.
 package main
 
 import (
@@ -11,6 +11,7 @@ import (
 
 	"github.com/hipaor01/capital-calls-blockchain/backend/internal/chain"
 	"github.com/hipaor01/capital-calls-blockchain/backend/internal/config"
+	"github.com/hipaor01/capital-calls-blockchain/backend/internal/indexer"
 	"github.com/hipaor01/capital-calls-blockchain/backend/internal/store"
 )
 
@@ -58,5 +59,6 @@ func run(ctx context.Context, logger *slog.Logger) error {
 		"token", deployment.Token,
 		"treasury", deployment.Treasury,
 		"start_block", deployment.StartBlock)
-	return nil
+
+	return indexer.New(client, db, logger.With("deployment_id", id), id, deployment, cfg.LogBlockRange).Run(ctx)
 }

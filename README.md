@@ -161,7 +161,9 @@ The history lists commitments, calls, payments and withdrawals, but not mints or
 
 ## Backend
 
-`backend/` is a Go service, in progress, that will index the fund's events into PostgreSQL and reconcile them against the contract. It only reads from the chain: it never signs transactions or holds keys. For now it creates the database tables, checks the configured fund on-chain and registers it; it does not read events yet, and the frontend does not use it.
+`backend/` is a Go service, in progress, that will index the fund's events into PostgreSQL and reconcile them against the contract. It only reads from the chain: it never signs transactions or holds keys. For now it saves the fund's events and the token transfers to and from the fund, and keeps them up to date; it does not interpret or reconcile them yet, and the frontend does not use it.
+
+Only finalized blocks are read, so new events take around 15 minutes to appear. If the indexer stops, it continues from the last saved batch without losing or repeating events. If a block it has already saved is no longer part of the chain, it stops with an error instead of continuing.
 
 With Docker running, from the project root:
 
@@ -169,7 +171,7 @@ With Docker running, from the project root:
 docker compose up --build
 ```
 
-By default it uses the Sepolia demo. To use another deployment, set `RPC_URL`, `CHAIN_ID`, `FUND_ADDRESS` and `FUND_DEPLOY_BLOCK`. The RPC must keep old events and historical state.
+By default it uses the Sepolia demo. To use another deployment, set `RPC_URL`, `CHAIN_ID`, `FUND_ADDRESS` and `FUND_DEPLOY_BLOCK`. The RPC must keep old events and historical state. `LOG_BLOCK_RANGE` sets how many blocks are read at a time (1,400 by default, the most that RPC accepts).
 
 To run the tests (without `TEST_DATABASE_URL`, the database tests are skipped):
 
